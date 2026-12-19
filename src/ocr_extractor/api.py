@@ -63,8 +63,9 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
         locale: Annotated[Literal["en_US", "en_GB", "de_DE", "fr_FR"] | None, Form()] = None,
         include_ocr: Annotated[bool, Form()] = False,
         deskew: Annotated[bool, Form()] = True,
-        denoise: Annotated[bool, Form()] = True,
-        threshold: Annotated[bool, Form()] = True,
+        normalize_dpi: Annotated[bool, Form()] = False,
+        denoise: Annotated[bool, Form()] = False,
+        threshold: Annotated[bool, Form()] = False,
     ) -> ExtractionResult | JSONResponse:
         declared = request.headers.get("content-length")
         if declared and declared.isdigit() and int(declared) > cfg.max_upload_bytes + CHUNK * 4:
@@ -75,7 +76,12 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
         try:
             return pipe.run(
                 data,
-                preprocessing=PreprocessConfig(deskew=deskew, denoise=denoise, threshold=threshold),
+                preprocessing=PreprocessConfig(
+                    deskew=deskew,
+                    normalize_dpi=normalize_dpi,
+                    denoise=denoise,
+                    threshold=threshold,
+                ),
                 locale=locale,
                 include_ocr=include_ocr,
             )

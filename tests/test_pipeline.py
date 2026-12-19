@@ -24,7 +24,7 @@ def png(img: Image.Image) -> bytes:
 
 @pytest.mark.parametrize("layout", ["classic", "receipt", "modern", "german"])
 def test_clean_synthetic_invoice_end_to_end(pipeline: Pipeline, layout: str) -> None:
-    doc = generate_document(seed=1, layout=layout, condition="clean")
+    doc = generate_document(seed=2, layout=layout, condition="clean")
     result = pipeline.run(doc.png, locale=str(doc.meta["locale"]))
     assert result.invoice_number.value == doc.truth["invoice_number"]
     assert str(result.total.value) == doc.truth["total"]

@@ -20,11 +20,13 @@ MIN_SKEW_TO_CORRECT = 0.3
 
 
 class PreprocessConfig(BaseModel):
+    # Defaults follow the measured ablation (docs/EVALUATION.md): only deskew was a net win
+    # on the synthetic set; dpi/denoise/threshold are opt-in because each hurt some conditions.
     grayscale: bool = True
-    normalize_dpi: bool = True
+    normalize_dpi: bool = False
     deskew: bool = True
-    denoise: bool = True
-    threshold: bool = True
+    denoise: bool = False
+    threshold: bool = False
 
     @classmethod
     def none(cls) -> PreprocessConfig:

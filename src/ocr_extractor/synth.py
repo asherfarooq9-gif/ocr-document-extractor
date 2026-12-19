@@ -139,7 +139,7 @@ def _money_truth(d: dict[str, Decimal | None]) -> dict[str, str | None]:
 
 
 def generate_document(seed: int, layout: str, condition: str) -> SynthDoc:
-    rng = random.Random(f"{seed}-{layout}")  # noqa: S311 - test data, not crypto  # content depends on (seed, layout) only, not condition
+    rng = random.Random(f"{seed}-{layout}")  # noqa: S311 # nosec B311 - deterministic test data, not crypto  # content depends on (seed, layout) only, not condition
     locale = {"classic": "en_US", "receipt": "en_US", "modern": "en_GB", "german": "de_DE"}[layout]
     symbol = {"classic": "$", "receipt": "$", "modern": "£", "german": "€"}[layout]
     currency = {"$": "USD", "£": "GBP", "€": "EUR"}[symbol]
@@ -173,7 +173,7 @@ def generate_document(seed: int, layout: str, condition: str) -> SynthDoc:
     )
     content = _Content(layout, locale, symbol, vendor, inv_no, d, items, subtotal, tax, rate, total)
     page = _draw(content, font_name)
-    img, dpi = _apply_condition(page.img, condition, random.Random(f"{seed}-{layout}-{condition}"))  # noqa: S311
+    img, dpi = _apply_condition(page.img, condition, random.Random(f"{seed}-{layout}-{condition}"))  # noqa: S311 # nosec B311
     buf = io.BytesIO()
     img.save(buf, format="PNG", dpi=(dpi, dpi))
     truth: dict[str, object] = {
