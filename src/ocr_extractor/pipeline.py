@@ -47,8 +47,10 @@ def is_blank(gray: np.ndarray) -> bool:
 def _missing_fields(rules: RuleResult) -> list[str]:
     missing = []
     for name in LLM_FIELDS:
-        value = rules.line_items if name == "line_items" else getattr(rules, name).value
-        if not value:
+        if name == "line_items":
+            if not rules.line_items:
+                missing.append(name)
+        elif getattr(rules, name).value is None:  # a real 0.00 is a value, not a gap
             missing.append(name)
     return missing
 
@@ -165,7 +167,7 @@ class Pipeline:
                     message=f"Numeric date is ambiguous; interpreted using locale {locale}.",
                 )
             )
-        if self.llm is not None:
+        if self.llm is not None and page.words:  # never pay for an LLM call on an empty page
             _apply_llm(rules, self.llm, page.text, issues)
         issues += validate_arithmetic(
             rules.line_items,

@@ -29,6 +29,7 @@ SUBTOTAL_WORDS = frozenset({"subtotal", "zwischensumme", "sous-total", "sub-tota
 TAX_WORDS = frozenset({"tax", "vat", "gst", "mwst", "ust", "tva", "hst"})
 TAX_ID_WORDS = frozenset({"id", "no", "number", "nr", "reg", "registration"})
 TOTAL_WORDS = frozenset({"total", "gesamt", "summe", "gesamtbetrag", "montant"})
+INCLUSIVE_WORDS = frozenset({"incl", "inkl", "ttc", "including", "inclusive", "gross", "brutto"})
 DUE_WORDS = frozenset({"due", "fällig", "échéance", "echeance", "zahlbar"})
 DATE_LABELS = frozenset({"date", "datum", "dated", "issued", "issue"})
 NON_VENDOR_WORDS = frozenset(
@@ -183,8 +184,13 @@ def _line_amount(line: OcrLine, locale: str) -> _Amount | None:
     decimals = [a for a in amounts if any(c in a.word.text for c in ".,") and "%" not in a.word.text]
     if decimals:
         return decimals[-1]
-    if amounts and not any("%" in w.text for w in _words(line)):
-        return amounts[-1]
+    words = _words(line)
+    if amounts and not any("%" in w.text for w in words):
+        # An integer only counts if nothing but a currency marker follows it: this rejects
+        # prose such as "Total due within 30 days".
+        tail = words[words.index(amounts[-1].word) + 1 :]
+        if all(detect_currency(w.text) for w in tail):
+            return amounts[-1]
     return None
 
 
@@ -197,7 +203,10 @@ def classify_line(line: OcrLine) -> str | None:
     ):
         return "subtotal"
     if tokset & TAX_WORDS:
-        return None if tokset & TAX_ID_WORDS else "tax"
+        if tokset & TAX_ID_WORDS:
+            return None
+        # "Total incl. VAT 119.00" is the grand total; "VAT 19.00" / "Total VAT 19.00" is the tax
+        return "total" if (tokset & TOTAL_WORDS and tokset & INCLUSIVE_WORDS) else "tax"
     if (
         tokset & TOTAL_WORDS
         or ("amount" in tokset and "due" in tokset)

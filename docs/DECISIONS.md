@@ -30,8 +30,8 @@ Plain-language reasons, so you can explain each one in an interview.
 8. **Preprocessing steps are independent switches; the default is deskew only.** The ablation (see
    EVALUATION.md) showed deskew helped and cost nothing, while DPI normalisation, denoising and
    thresholding each helped some conditions and badly hurt others. So the defaults are the measured best
-   overall (deskew on, the rest off), and `/extract` exposes `deskew`, `normalize_dpi`, `denoise`, `threshold`
-   form switches. Caveat: the default was chosen from the same synthetic set it is reported on, and
+   overall (deskew on, the rest off), and `/extract` exposes `deskew`, `normalize_dpi`, `threshold`
+   form switches (`denoise` is library-only: it is CPU-expensive and clients must not pick expensive work). Caveat: the default was chosen from the same synthetic set it is reported on, and
    `all` is better at *fully* correct documents (52.5% vs 36.7%) - a per-document selector (estimate noise and
    resolution, then choose) is the obvious next step.
 9. **LLM output is untrusted data.** The OCR text goes inside delimiters with an instruction to ignore

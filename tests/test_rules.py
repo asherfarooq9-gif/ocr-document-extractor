@@ -114,3 +114,17 @@ def test_misread_quantity_column_lowers_item_confidence() -> None:
     items = extract_with_rules(page_from_lines(lines), "en_US").line_items
     assert items[0].confidence < 0.6 <= items[1].confidence
     assert items[0].amount == D("146.88")  # amount still parsed; description is flagged, not fixed
+
+
+def test_total_including_vat_is_total_not_tax() -> None:
+    lines = ["Subtotal 100.00", "VAT 19% 19.00", "Total incl. VAT 119.00"]
+    r = extract_with_rules(page_from_lines(lines), "en_GB")
+    assert (r.subtotal.value, r.tax.value, r.total.value) == (D("100.00"), D("19.00"), D("119.00"))
+    de = extract_with_rules(page_from_lines(["Gesamtbetrag inkl. MwSt. 119,00"]), "de_DE")
+    assert de.total.value == D("119.00") and de.tax.value is None
+
+
+def test_prose_line_does_not_become_total() -> None:
+    lines = ["Total 100.00", "Total due within 30 days of invoice date"]
+    assert extract_with_rules(page_from_lines(lines), "en_US").total.value == D("100.00")
+    assert extract_with_rules(page_from_lines(["Total 100 EUR"]), "en_US").total.value == D("100")

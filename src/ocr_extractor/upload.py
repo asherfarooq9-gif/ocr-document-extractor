@@ -14,7 +14,7 @@ import io
 from dataclasses import dataclass
 
 import numpy as np
-from PIL import Image, ImageFile, UnidentifiedImageError
+from PIL import Image, ImageFile, ImageOps, UnidentifiedImageError
 
 from ocr_extractor.config import Settings
 
@@ -86,7 +86,7 @@ def load_image(data: bytes, settings: Settings) -> LoadedImage:
                 raise UploadError(413, "too_many_pages", "Too many pages in the file.")
             dpi = _declared_dpi(img)
             img.load()  # full decode; raises OSError on truncated data
-            rgb = _flatten_to_rgb(img)
+            rgb = _flatten_to_rgb(_upright_8bit(img))
     except UploadError:
         raise
     except Image.DecompressionBombError:  # Pillow's own guard fires inside Image.open
@@ -95,6 +95,20 @@ def load_image(data: bytes, settings: Settings) -> LoadedImage:
         raise UploadError(422, "corrupt_image", "The file is not a valid, complete image.") from None
     pixels = np.asarray(rgb, dtype=np.uint8)[:, :, ::-1].copy()  # RGB -> BGR for OpenCV
     return LoadedImage(pixels=pixels, format=fmt, dpi=dpi)
+
+
+def _upright_8bit(img: Image.Image) -> Image.Image:
+    """Apply EXIF rotation (phone photos) and scale 16/32-bit greyscale down to 8-bit.
+
+    A plain ``convert("RGB")`` on mode ``I;16`` clips almost everything to white.
+    """
+    upright = ImageOps.exif_transpose(img) or img
+    if upright.mode in ("I;16", "I;16L", "I;16B", "I"):
+        arr = np.asarray(upright, dtype=np.float64)
+        peak = float(np.max(arr))
+        scaled = arr * (255.0 / peak) if peak > 255 else arr
+        return Image.fromarray(np.clip(scaled, 0, 255).astype(np.uint8), mode="L")
+    return upright
 
 
 def _flatten_to_rgb(img: Image.Image) -> Image.Image:

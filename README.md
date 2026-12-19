@@ -56,7 +56,7 @@ Generate a synthetic sample: `python -c "from ocr_extractor.synth import generat
 ## API
 
 `POST /extract` (multipart): `file` (PNG/JPEG/TIFF), optional `locale` (`en_US|en_GB|de_DE|fr_FR`, default from config),
-`include_ocr` (word/line boxes + confidences), `deskew` (default true), `normalize_dpi`, `denoise`, `threshold` (default false).
+`include_ocr` (word/line boxes + confidences), `deskew` (default true), `normalize_dpi`, `threshold` (default false). `denoise` is deliberately not exposed over HTTP (CPU-expensive on large images); it is library/eval only.
 Returns `invoice_number, invoice_date, vendor, currency, subtotal, tax, total` (each `{value, confidence, source, raw}`),
 `line_items[]`, `issues[]` (`code, severity, expected, actual`), `needs_review`, `review_reasons[]`, `ocr_mean_confidence`.
 Errors: 400 empty, 413 too large / bomb / too many pages, 415 unsupported type, 422 corrupt/bad form field, 502 OCR failure, 503 busy.

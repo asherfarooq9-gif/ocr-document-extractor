@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     max_dimension: int = Field(10_000, ge=100)
     max_pages: int = Field(1, ge=1, le=20)
     max_concurrency: int = Field(2, ge=1, le=64)
-    engine: Literal["tesseract"] = "tesseract"
+    engine: Literal["tesseract", "easyocr", "paddleocr"] = "tesseract"  # last two untested
     locale: Literal["en_US", "en_GB", "de_DE", "fr_FR"] = "en_US"
     amount_tolerance: float = Field(0.02, ge=0)
     review_confidence_threshold: float = Field(0.6, ge=0, le=1)

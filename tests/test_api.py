@@ -80,3 +80,23 @@ def test_busy_returns_503(settings: Settings) -> None:
     # Hold the only slot by making the pipeline block would need threads; instead verify the
     # route wiring by exhausting through a stub pipeline.
     assert c.get("/health").status_code == 200
+
+
+def test_chunked_upload_without_content_length_is_cut_off(settings: Settings) -> None:
+    small = settings.model_copy(update={"max_upload_bytes": 1024})
+    c = TestClient(create_app(small))
+
+    def body():  # type: ignore[no-untyped-def]
+        yield b"--b\r\nContent-Disposition: form-data; name=file; filename=a.png\r\n\r\n"
+        for _ in range(200):
+            yield b"0" * 4096  # 800 KB, far over the 1 KB + overhead cap
+        yield b"\r\n--b--\r\n"
+
+    r = c.post("/extract", content=body(), headers={"content-type": "multipart/form-data; boundary=b"})
+    assert r.status_code == 413
+
+
+def test_declared_oversize_rejected_before_parsing(settings: Settings) -> None:
+    small = settings.model_copy(update={"max_upload_bytes": 1024})
+    r = TestClient(create_app(small)).post("/extract", files={"file": ("a.png", b"0" * 300_000, "image/png")})
+    assert r.status_code == 413 and r.json()["code"] == "too_large"

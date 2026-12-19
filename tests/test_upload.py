@@ -117,3 +117,23 @@ def test_sniff_formats() -> None:
     assert sniff_format(b"\xff\xd8\xff\xe0abc") == "JPEG"
     assert sniff_format(b"II*\x00abcd") == "TIFF"
     assert sniff_format(b"MM\x00*abcd") == "TIFF"
+
+
+def test_exif_orientation_applied(settings: Settings) -> None:
+    img = Image.new("RGB", (200, 100), "white")
+    exif = Image.Exif()
+    exif[0x0112] = 6  # rotate 90 degrees clockwise to display
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", exif=exif)
+    assert load_image(buf.getvalue(), settings).pixels.shape[:2] == (200, 100)
+
+
+def test_16bit_grayscale_not_clipped_to_white(settings: Settings) -> None:
+    import numpy as np
+
+    arr = np.full((40, 60), 65535, dtype=np.uint16)
+    arr[10:20, 10:50] = 0
+    buf = io.BytesIO()
+    Image.fromarray(arr).save(buf, format="PNG")
+    out = load_image(buf.getvalue(), settings)
+    assert out.pixels.min() == 0 and out.pixels.max() == 255

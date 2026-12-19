@@ -194,3 +194,7 @@ def test_score_and_aggregate_and_render() -> None:
         "by_layout": {"classic": {"raw": agg, "all": agg}},
     }
     assert "| raw |" in render_markdown(summary)
+
+
+def test_engine_setting_accepts_optional_engines() -> None:
+    assert Settings(_env_file=None, engine="easyocr").engine == "easyocr"

@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import logging
 import threading
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Awaitable, Callable, MutableMapping
 from contextlib import asynccontextmanager
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.responses import JSONResponse
@@ -27,6 +27,59 @@ from ocr_extractor.upload import UploadError
 
 log = logging.getLogger("ocr_extractor.api")
 CHUNK = 64 * 1024
+MULTIPART_OVERHEAD = 64 * 1024  # boundaries and form fields around the file itself
+
+Scope = MutableMapping[str, Any]
+Receive = Callable[[], Awaitable[MutableMapping[str, Any]]]
+Send = Callable[[MutableMapping[str, Any]], Awaitable[None]]
+
+
+class BodyLimitMiddleware:
+    """Cap the request body BEFORE Starlette's multipart parser spools it to disk/memory.
+
+    Checking inside the endpoint is too late: by then the whole upload is already buffered.
+    Counting bytes as they stream in also covers chunked requests that send no Content-Length.
+    """
+
+    def __init__(self, app: Callable[[Scope, Receive, Send], Awaitable[None]], limit: int) -> None:
+        self.app = app
+        self.limit = limit
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        declared = dict(scope["headers"]).get(b"content-length", b"")
+        if declared.isdigit() and int(declared) > self.limit:
+            await self._reject(scope, receive, send)
+            return
+        seen = 0
+        rejected = False
+
+        async def guarded_send(message: MutableMapping[str, Any]) -> None:
+            if not rejected:  # after our 413 the app's own (error) response must not reach the client
+                await send(message)
+
+        async def limited() -> MutableMapping[str, Any]:
+            nonlocal seen, rejected
+            message = await receive()
+            seen += len(message.get("body", b""))
+            if seen > self.limit and not rejected:
+                # Raising here would be swallowed by FastAPI's body parsing and turned into a 400,
+                # so answer 413 ourselves and tell the app the client went away.
+                rejected = True
+                await self._reject(scope, receive, send)
+                return {"type": "http.disconnect"}
+            return message
+
+        await self.app(scope, limited, guarded_send)
+
+    async def _reject(self, scope: Scope, receive: Receive, send: Send) -> None:
+        response = JSONResponse(
+            status_code=413,
+            content={"code": "too_large", "detail": "The uploaded file exceeds the size limit."},
+        )
+        await response(scope, receive, send)
 
 
 def create_app(settings: Settings | None = None, pipeline: Pipeline | None = None) -> FastAPI:
@@ -42,6 +95,7 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
         yield
 
     app = FastAPI(title="OCR document extractor", version=__version__, lifespan=lifespan)
+    app.add_middleware(BodyLimitMiddleware, limit=cfg.max_upload_bytes + MULTIPART_OVERHEAD)
 
     @app.exception_handler(UploadError)
     async def _upload_error(_: Request, exc: UploadError) -> JSONResponse:
@@ -58,18 +112,13 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
 
     @app.post("/extract", response_model=ExtractionResult)
     def extract(
-        request: Request,
         file: Annotated[UploadFile, File()],
         locale: Annotated[Literal["en_US", "en_GB", "de_DE", "fr_FR"] | None, Form()] = None,
         include_ocr: Annotated[bool, Form()] = False,
         deskew: Annotated[bool, Form()] = True,
         normalize_dpi: Annotated[bool, Form()] = False,
-        denoise: Annotated[bool, Form()] = False,
         threshold: Annotated[bool, Form()] = False,
     ) -> ExtractionResult | JSONResponse:
-        declared = request.headers.get("content-length")
-        if declared and declared.isdigit() and int(declared) > cfg.max_upload_bytes + CHUNK * 4:
-            raise UploadError(413, "too_large", "The uploaded file exceeds the size limit.")
         data = _read_limited(file, cfg.max_upload_bytes)  # client filename is never used
         if not slots.acquire(blocking=False):
             return JSONResponse(status_code=503, content={"code": "busy", "detail": "Server busy."})
@@ -79,7 +128,6 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
                 preprocessing=PreprocessConfig(
                     deskew=deskew,
                     normalize_dpi=normalize_dpi,
-                    denoise=denoise,
                     threshold=threshold,
                 ),
                 locale=locale,

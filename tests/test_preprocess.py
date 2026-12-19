@@ -56,7 +56,9 @@ def test_each_step_switchable() -> None:
         img, PreprocessConfig(normalize_dpi=False, deskew=False, denoise=False, threshold=False)
     )
     assert gray.ndim == 2
-    binary = preprocess(img, PreprocessConfig(normalize_dpi=False, deskew=False, denoise=False, threshold=True))
+    binary = preprocess(
+        img, PreprocessConfig(normalize_dpi=False, deskew=False, denoise=False, threshold=True)
+    )
     assert set(np.unique(binary)) <= {0, 255}
 
 
