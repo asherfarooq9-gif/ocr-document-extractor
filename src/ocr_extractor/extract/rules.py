@@ -291,12 +291,16 @@ def parse_item_line(line: OcrLine, columns: list[str], locale: str) -> LineItem 
     if "amount" not in assigned:
         return None
     used = [w.confidence for w in desc_words] + [w.confidence for w, _ in numeric]
+    # Fewer numbers than header columns, or a number glued to the description, usually means
+    # a misread column (e.g. quantity OCR'd as "Bh"): keep the item but force low confidence.
+    ambiguous_columns = len(numeric) < len(columns) or _number(desc_words[-1].text, locale) is not None
+    penalty = 0.5 if ambiguous_columns else 1.0
     return LineItem(
         description=description,
         quantity=assigned["qty"][1] if "qty" in assigned else None,
         unit_price=assigned["unit"][1] if "unit" in assigned else None,
         amount=assigned["amount"][1],
-        confidence=sum(used) / len(used),
+        confidence=sum(used) / len(used) * penalty,
     )
 
 

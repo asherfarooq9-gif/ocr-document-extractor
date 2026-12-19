@@ -103,3 +103,14 @@ def test_linear_time_on_adversarial_text() -> None:
     start = time.perf_counter()
     extract_with_rules(page_from_lines(lines), "en_US")
     assert time.perf_counter() - start < 2.0
+
+
+def test_misread_quantity_column_lowers_item_confidence() -> None:
+    lines = [
+        "Description Qty Unit Price Amount",
+        "Website hosting Bh 48.96 146.88",
+        "Desk lamp 1 56.09 56.09",
+    ]
+    items = extract_with_rules(page_from_lines(lines), "en_US").line_items
+    assert items[0].confidence < 0.6 <= items[1].confidence
+    assert items[0].amount == D("146.88")  # amount still parsed; description is flagged, not fixed
