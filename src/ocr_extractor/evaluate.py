@@ -150,12 +150,64 @@ def paired_vs_raw(rows: list[dict[str, Any]], config: str) -> dict[str, int]:
     return {"docs_better": better, "docs_worse": worse, "docs_same": same}
 
 
+def render_markdown(summary: dict[str, Any]) -> str:
+    """Markdown tables from a summary dict (what docs/EVALUATION.md quotes)."""
+
+    def pct(x: float) -> str:
+        return f"{100 * x:.1f}%"
+
+    out = [f"Documents per config: {summary['n_docs_per_config']} (SYNTHETIC)\n"]
+    out.append(
+        "| config | mean field EM | all fields correct | CER | needs review | silently wrong "
+        "| docs better / worse / same vs raw |"
+    )
+    out.append("|---|---|---|---|---|---|---|")
+    for name, o in summary["overall"].items():
+        p = summary["paired_vs_raw"][name]
+        out.append(
+            f"| {name} | {pct(o['mean_field_exact_match'])} | {pct(o['all_fields_correct'])} "
+            f"| {o['cer_mean']:.3f} "
+            f"| {pct(o['needs_review_rate'])} | {pct(o['silent_wrong_rate'])} "
+            f"| {p['docs_better']} / {p['docs_worse']} / {p['docs_same']} |"
+        )
+    names = list(summary["overall"])
+    out.append("\n**Mean field exact match by condition**\n")
+    out.append("| condition | " + " | ".join(names) + " |")
+    out.append("|---|" + "---|" * len(names))
+    for cond, d in summary["by_condition"].items():
+        out.append(f"| {cond} | " + " | ".join(pct(d[n]["mean_field_exact_match"]) for n in names) + " |")
+    out.append("\n**CER by condition** (can exceed 1.0 when OCR emits garbage)\n")
+    out.append("| condition | " + " | ".join(names) + " |")
+    out.append("|---|" + "---|" * len(names))
+    for cond, d in summary["by_condition"].items():
+        out.append(f"| {cond} | " + " | ".join(f"{d[n]['cer_mean']:.3f}" for n in names) + " |")
+    out.append("\n**Per-field exact match, overall**\n")
+    fields = list(summary["overall"]["raw"]["field_exact_match"])
+    out.append("| field | " + " | ".join(names) + " |")
+    out.append("|---|" + "---|" * len(names))
+    for f in fields:
+        out.append(
+            f"| {f} | " + " | ".join(pct(summary["overall"][n]["field_exact_match"][f]) for n in names) + " |"
+        )
+    out.append("\n**Mean field exact match by layout**\n")
+    out.append("| layout | " + " | ".join(names) + " |")
+    out.append("|---|" + "---|" * len(names))
+    for lay, d in summary["by_layout"].items():
+        out.append(f"| {lay} | " + " | ".join(pct(d[n]["mean_field_exact_match"]) for n in names) + " |")
+    return "\n".join(out) + "\n"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--out", type=Path, default=Path("docs/results"))
+    ap.add_argument("--render-only", action="store_true", help="re-render tables from saved JSON")
     args = ap.parse_args()
+    if args.render_only:
+        saved = json.loads((args.out / "eval_summary.json").read_text())
+        (args.out / "eval_tables.md").write_text(render_markdown(saved))
+        return
     os.environ.setdefault("OMP_THREAD_LIMIT", "1")  # one tesseract thread per worker process
     jobs = [
         (s, lay, cond, name)
@@ -186,6 +238,7 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "eval_summary.json").write_text(json.dumps(summary, indent=2))
     (args.out / "eval_rows.json").write_text(json.dumps(rows))
+    (args.out / "eval_tables.md").write_text(render_markdown(summary))
     print(json.dumps(summary["overall"], indent=2))
 
 

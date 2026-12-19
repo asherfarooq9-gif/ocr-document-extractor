@@ -1,0 +1,1591 @@
+{
+  "note": "SYNTHETIC documents only; easier than real scans.",
+  "n_docs_per_config": 120,
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "overall": {
+    "raw": {
+      "n_docs": 120,
+      "field_exact_match": {
+        "invoice_number": 0.9833333333333333,
+        "invoice_date": 0.9666666666666667,
+        "vendor": 0.95,
+        "currency": 0.9916666666666667,
+        "subtotal": 0.9,
+        "tax": 0.85,
+        "total": 0.975,
+        "line_items": 0.45
+      },
+      "mean_field_exact_match": 0.8833333333333333,
+      "all_fields_correct": 0.30833333333333335,
+      "cer_mean": 0.013896534977174775,
+      "needs_review_rate": 0.675,
+      "silent_wrong_rate": 0.058333333333333334,
+      "wrong_docs_flagged": 0.9156626506024096
+    },
+    "gray": {
+      "n_docs": 120,
+      "field_exact_match": {
+        "invoice_number": 0.9833333333333333,
+        "invoice_date": 0.9666666666666667,
+        "vendor": 0.95,
+        "currency": 0.9916666666666667,
+        "subtotal": 0.9,
+        "tax": 0.85,
+        "total": 0.975,
+        "line_items": 0.45
+      },
+      "mean_field_exact_match": 0.8833333333333333,
+      "all_fields_correct": 0.30833333333333335,
+      "cer_mean": 0.013896534977174775,
+      "needs_review_rate": 0.675,
+      "silent_wrong_rate": 0.058333333333333334,
+      "wrong_docs_flagged": 0.9156626506024096
+    },
+    "dpi": {
+      "n_docs": 120,
+      "field_exact_match": {
+        "invoice_number": 0.7916666666666666,
+        "invoice_date": 0.7916666666666666,
+        "vendor": 0.7666666666666667,
+        "currency": 0.875,
+        "subtotal": 0.7166666666666667,
+        "tax": 0.6833333333333333,
+        "total": 0.8,
+        "line_items": 0.48333333333333334
+      },
+      "mean_field_exact_match": 0.7385416666666667,
+      "all_fields_correct": 0.3416666666666667,
+      "cer_mean": 0.14043246268957482,
+      "needs_review_rate": 0.6166666666666667,
+      "silent_wrong_rate": 0.05,
+      "wrong_docs_flagged": 0.9240506329113924
+    },
+    "deskew": {
+      "n_docs": 120,
+      "field_exact_match": {
+        "invoice_number": 0.9916666666666667,
+        "invoice_date": 0.9916666666666667,
+        "vendor": 0.9833333333333333,
+        "currency": 1.0,
+        "subtotal": 0.9083333333333333,
+        "tax": 0.8416666666666667,
+        "total": 0.9833333333333333,
+        "line_items": 0.45
+      },
+      "mean_field_exact_match": 0.89375,
+      "all_fields_correct": 0.36666666666666664,
+      "cer_mean": 0.013027566613844159,
+      "needs_review_rate": 0.625,
+      "silent_wrong_rate": 0.03333333333333333,
+      "wrong_docs_flagged": 0.9473684210526315
+    },
+    "denoise": {
+      "n_docs": 120,
+      "field_exact_match": {
+        "invoice_number": 0.9916666666666667,
+        "invoice_date": 0.9666666666666667,
+        "vendor": 0.95,
+        "currency": 0.9916666666666667,
+        "subtotal": 0.925,
+        "tax": 0.875,
+        "total": 0.9666666666666667,
+        "line_items": 0.48333333333333334
+      },
+      "mean_field_exact_match": 0.89375,
+      "all_fields_correct": 0.325,
+      "cer_mean": 0.012645849821460903,
+      "needs_review_rate": 0.6333333333333333,
+      "silent_wrong_rate": 0.075,
+      "wrong_docs_flagged": 0.8888888888888888
+    },
+    "threshold": {
+      "n_docs": 120,
+      "field_exact_match": {
+        "invoice_number": 0.7666666666666667,
+        "invoice_date": 0.7833333333333333,
+        "vendor": 0.7083333333333334,
+        "currency": 0.8916666666666667,
+        "subtotal": 0.7,
+        "tax": 0.675,
+        "total": 0.7166666666666667,
+        "line_items": 0.39166666666666666
+      },
+      "mean_field_exact_match": 0.7041666666666667,
+      "all_fields_correct": 0.175,
+      "cer_mean": 2.146995081092135,
+      "needs_review_rate": 0.7166666666666667,
+      "silent_wrong_rate": 0.10833333333333334,
+      "wrong_docs_flagged": 0.8686868686868687
+    },
+    "dpi+deskew": {
+      "n_docs": 120,
+      "field_exact_match": {
+        "invoice_number": 0.8,
+        "invoice_date": 0.825,
+        "vendor": 0.8,
+        "currency": 0.8833333333333333,
+        "subtotal": 0.725,
+        "tax": 0.675,
+        "total": 0.8,
+        "line_items": 0.48333333333333334
+      },
+      "mean_field_exact_match": 0.7489583333333334,
+      "all_fields_correct": 0.38333333333333336,
+      "cer_mean": 0.13973589491038377,
+      "needs_review_rate": 0.5666666666666667,
+      "silent_wrong_rate": 0.06666666666666667,
+      "wrong_docs_flagged": 0.8918918918918919
+    },
+    "all": {
+      "n_docs": 120,
+      "field_exact_match": {
+        "invoice_number": 0.8333333333333334,
+        "invoice_date": 0.8666666666666667,
+        "vendor": 0.7916666666666666,
+        "currency": 0.8916666666666667,
+        "subtotal": 0.7833333333333333,
+        "tax": 0.675,
+        "total": 0.8083333333333333,
+        "line_items": 0.6833333333333333
+      },
+      "mean_field_exact_match": 0.7916666666666667,
+      "all_fields_correct": 0.525,
+      "cer_mean": 0.16063712984770492,
+      "needs_review_rate": 0.4166666666666667,
+      "silent_wrong_rate": 0.075,
+      "wrong_docs_flagged": 0.8421052631578947
+    }
+  },
+  "by_condition": {
+    "clean": {
+      "raw": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.9166666666666666,
+          "total": 1.0,
+          "line_items": 0.9166666666666666
+        },
+        "mean_field_exact_match": 0.9739583333333334,
+        "all_fields_correct": 0.7916666666666666,
+        "cer_mean": 0.0014583458877135622,
+        "needs_review_rate": 0.125,
+        "silent_wrong_rate": 0.08333333333333333,
+        "wrong_docs_flagged": 0.6
+      },
+      "gray": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.9166666666666666,
+          "total": 1.0,
+          "line_items": 0.9166666666666666
+        },
+        "mean_field_exact_match": 0.9739583333333334,
+        "all_fields_correct": 0.7916666666666666,
+        "cer_mean": 0.0014583458877135622,
+        "needs_review_rate": 0.125,
+        "silent_wrong_rate": 0.08333333333333333,
+        "wrong_docs_flagged": 0.6
+      },
+      "dpi": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9166666666666666,
+          "tax": 0.8333333333333334,
+          "total": 1.0,
+          "line_items": 0.875
+        },
+        "mean_field_exact_match": 0.953125,
+        "all_fields_correct": 0.7083333333333334,
+        "cer_mean": 0.0016838818630072895,
+        "needs_review_rate": 0.20833333333333334,
+        "silent_wrong_rate": 0.125,
+        "wrong_docs_flagged": 0.5714285714285714
+      },
+      "deskew": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.9166666666666666,
+          "total": 1.0,
+          "line_items": 0.9166666666666666
+        },
+        "mean_field_exact_match": 0.9739583333333334,
+        "all_fields_correct": 0.7916666666666666,
+        "cer_mean": 0.0014583458877135622,
+        "needs_review_rate": 0.125,
+        "silent_wrong_rate": 0.08333333333333333,
+        "wrong_docs_flagged": 0.6
+      },
+      "denoise": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.9166666666666666,
+          "total": 1.0,
+          "line_items": 0.9166666666666666
+        },
+        "mean_field_exact_match": 0.9739583333333334,
+        "all_fields_correct": 0.7916666666666666,
+        "cer_mean": 0.0014583458877135622,
+        "needs_review_rate": 0.125,
+        "silent_wrong_rate": 0.08333333333333333,
+        "wrong_docs_flagged": 0.6
+      },
+      "threshold": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.75,
+          "total": 1.0,
+          "line_items": 0.8333333333333334
+        },
+        "mean_field_exact_match": 0.9427083333333334,
+        "all_fields_correct": 0.5833333333333334,
+        "cer_mean": 0.0016188766110435333,
+        "needs_review_rate": 0.3333333333333333,
+        "silent_wrong_rate": 0.08333333333333333,
+        "wrong_docs_flagged": 0.8
+      },
+      "dpi+deskew": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9166666666666666,
+          "tax": 0.8333333333333334,
+          "total": 1.0,
+          "line_items": 0.875
+        },
+        "mean_field_exact_match": 0.953125,
+        "all_fields_correct": 0.7083333333333334,
+        "cer_mean": 0.0016838818630072895,
+        "needs_review_rate": 0.20833333333333334,
+        "silent_wrong_rate": 0.125,
+        "wrong_docs_flagged": 0.5714285714285714
+      },
+      "all": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 0.9166666666666666,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.7916666666666666,
+          "total": 1.0,
+          "line_items": 0.8333333333333334
+        },
+        "mean_field_exact_match": 0.9375,
+        "all_fields_correct": 0.5833333333333334,
+        "cer_mean": 0.002341185464876243,
+        "needs_review_rate": 0.2916666666666667,
+        "silent_wrong_rate": 0.125,
+        "wrong_docs_flagged": 0.7
+      }
+    },
+    "rotated": {
+      "raw": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.9583333333333334,
+          "invoice_date": 0.875,
+          "vendor": 0.8333333333333334,
+          "currency": 0.9583333333333334,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.9583333333333334,
+          "total": 0.9583333333333334,
+          "line_items": 0.9166666666666666
+        },
+        "mean_field_exact_match": 0.9270833333333334,
+        "all_fields_correct": 0.5416666666666666,
+        "cer_mean": 0.005400168629638204,
+        "needs_review_rate": 0.375,
+        "silent_wrong_rate": 0.20833333333333334,
+        "wrong_docs_flagged": 0.5454545454545454
+      },
+      "gray": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.9583333333333334,
+          "invoice_date": 0.875,
+          "vendor": 0.8333333333333334,
+          "currency": 0.9583333333333334,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.9583333333333334,
+          "total": 0.9583333333333334,
+          "line_items": 0.9166666666666666
+        },
+        "mean_field_exact_match": 0.9270833333333334,
+        "all_fields_correct": 0.5416666666666666,
+        "cer_mean": 0.005400168629638204,
+        "needs_review_rate": 0.375,
+        "silent_wrong_rate": 0.20833333333333334,
+        "wrong_docs_flagged": 0.5454545454545454
+      },
+      "dpi": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.9583333333333334,
+          "invoice_date": 0.8333333333333334,
+          "vendor": 0.8333333333333334,
+          "currency": 0.9583333333333334,
+          "subtotal": 0.875,
+          "tax": 0.9166666666666666,
+          "total": 1.0,
+          "line_items": 0.875
+        },
+        "mean_field_exact_match": 0.90625,
+        "all_fields_correct": 0.5,
+        "cer_mean": 0.005058495650737451,
+        "needs_review_rate": 0.4583333333333333,
+        "silent_wrong_rate": 0.041666666666666664,
+        "wrong_docs_flagged": 0.9166666666666666
+      },
+      "deskew": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 1.0,
+          "tax": 0.9166666666666666,
+          "total": 1.0,
+          "line_items": 0.9166666666666666
+        },
+        "mean_field_exact_match": 0.9791666666666666,
+        "all_fields_correct": 0.8333333333333334,
+        "cer_mean": 0.0010553268129851235,
+        "needs_review_rate": 0.125,
+        "silent_wrong_rate": 0.08333333333333333,
+        "wrong_docs_flagged": 0.5
+      },
+      "denoise": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.9583333333333334,
+          "invoice_date": 0.875,
+          "vendor": 0.875,
+          "currency": 0.9583333333333334,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.9166666666666666,
+          "total": 0.9583333333333334,
+          "line_items": 0.9166666666666666
+        },
+        "mean_field_exact_match": 0.9270833333333334,
+        "all_fields_correct": 0.5416666666666666,
+        "cer_mean": 0.005393080557653377,
+        "needs_review_rate": 0.4166666666666667,
+        "silent_wrong_rate": 0.16666666666666666,
+        "wrong_docs_flagged": 0.6363636363636364
+      },
+      "threshold": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.8333333333333334,
+          "invoice_date": 0.875,
+          "vendor": 0.7083333333333334,
+          "currency": 1.0,
+          "subtotal": 0.75,
+          "tax": 0.8333333333333334,
+          "total": 0.7916666666666666,
+          "line_items": 0.7083333333333334
+        },
+        "mean_field_exact_match": 0.8125,
+        "all_fields_correct": 0.08333333333333333,
+        "cer_mean": 0.012610526283896679,
+        "needs_review_rate": 0.75,
+        "silent_wrong_rate": 0.16666666666666666,
+        "wrong_docs_flagged": 0.8181818181818182
+      },
+      "dpi+deskew": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9166666666666666,
+          "tax": 0.875,
+          "total": 1.0,
+          "line_items": 0.875
+        },
+        "mean_field_exact_match": 0.9583333333333334,
+        "all_fields_correct": 0.7083333333333334,
+        "cer_mean": 0.0015756567547821811,
+        "needs_review_rate": 0.20833333333333334,
+        "silent_wrong_rate": 0.125,
+        "wrong_docs_flagged": 0.5714285714285714
+      },
+      "all": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.8333333333333334,
+          "total": 1.0,
+          "line_items": 0.875
+        },
+        "mean_field_exact_match": 0.9583333333333334,
+        "all_fields_correct": 0.75,
+        "cer_mean": 0.00206210469701966,
+        "needs_review_rate": 0.25,
+        "silent_wrong_rate": 0.041666666666666664,
+        "wrong_docs_flagged": 0.8333333333333334
+      }
+    },
+    "noisy": {
+      "raw": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.9583333333333334,
+          "invoice_date": 1.0,
+          "vendor": 0.9166666666666666,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.8333333333333334,
+          "total": 1.0,
+          "line_items": 0.08333333333333333
+        },
+        "mean_field_exact_match": 0.84375,
+        "all_fields_correct": 0.041666666666666664,
+        "cer_mean": 0.029891360868277775,
+        "needs_review_rate": 1.0,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "gray": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.9583333333333334,
+          "invoice_date": 1.0,
+          "vendor": 0.9166666666666666,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.8333333333333334,
+          "total": 1.0,
+          "line_items": 0.08333333333333333
+        },
+        "mean_field_exact_match": 0.84375,
+        "all_fields_correct": 0.041666666666666664,
+        "cer_mean": 0.029891360868277775,
+        "needs_review_rate": 1.0,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "dpi": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.041666666666666664,
+          "invoice_date": 0.125,
+          "vendor": 0.0,
+          "currency": 0.4166666666666667,
+          "subtotal": 0.08333333333333333,
+          "tax": 0.125,
+          "total": 0.0,
+          "line_items": 0.0
+        },
+        "mean_field_exact_match": 0.09895833333333333,
+        "all_fields_correct": 0.0,
+        "cer_mean": 0.667012865174938,
+        "needs_review_rate": 1.0,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "deskew": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.9583333333333334,
+          "invoice_date": 1.0,
+          "vendor": 0.9166666666666666,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.8333333333333334,
+          "total": 1.0,
+          "line_items": 0.08333333333333333
+        },
+        "mean_field_exact_match": 0.84375,
+        "all_fields_correct": 0.041666666666666664,
+        "cer_mean": 0.029891360868277775,
+        "needs_review_rate": 1.0,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "denoise": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 0.875,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.875,
+          "total": 1.0,
+          "line_items": 0.08333333333333333
+        },
+        "mean_field_exact_match": 0.8489583333333334,
+        "all_fields_correct": 0.0,
+        "cer_mean": 0.03395811682707594,
+        "needs_review_rate": 0.9583333333333334,
+        "silent_wrong_rate": 0.041666666666666664,
+        "wrong_docs_flagged": 0.9583333333333334
+      },
+      "threshold": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.08333333333333333,
+          "invoice_date": 0.16666666666666666,
+          "vendor": 0.0,
+          "currency": 0.4583333333333333,
+          "subtotal": 0.0,
+          "tax": 0.08333333333333333,
+          "total": 0.0,
+          "line_items": 0.0
+        },
+        "mean_field_exact_match": 0.09895833333333333,
+        "all_fields_correct": 0.0,
+        "cer_mean": 10.687797044234891,
+        "needs_review_rate": 1.0,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "dpi+deskew": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.041666666666666664,
+          "invoice_date": 0.125,
+          "vendor": 0.0,
+          "currency": 0.4166666666666667,
+          "subtotal": 0.08333333333333333,
+          "tax": 0.125,
+          "total": 0.0,
+          "line_items": 0.0
+        },
+        "mean_field_exact_match": 0.09895833333333333,
+        "all_fields_correct": 0.0,
+        "cer_mean": 0.667012865174938,
+        "needs_review_rate": 1.0,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "all": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.16666666666666666,
+          "invoice_date": 0.4583333333333333,
+          "vendor": 0.0,
+          "currency": 0.4583333333333333,
+          "subtotal": 0.041666666666666664,
+          "tax": 0.08333333333333333,
+          "total": 0.041666666666666664,
+          "line_items": 0.0
+        },
+        "mean_field_exact_match": 0.15625,
+        "all_fields_correct": 0.0,
+        "cer_mean": 0.7954479381219316,
+        "needs_review_rate": 1.0,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      }
+    },
+    "low_contrast": {
+      "raw": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.7916666666666666,
+          "tax": 0.6666666666666666,
+          "total": 1.0,
+          "line_items": 0.041666666666666664
+        },
+        "mean_field_exact_match": 0.8125,
+        "all_fields_correct": 0.0,
+        "cer_mean": 0.02767188606506075,
+        "needs_review_rate": 1.0,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "gray": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.7916666666666666,
+          "tax": 0.6666666666666666,
+          "total": 1.0,
+          "line_items": 0.041666666666666664
+        },
+        "mean_field_exact_match": 0.8125,
+        "all_fields_correct": 0.0,
+        "cer_mean": 0.02767188606506075,
+        "needs_review_rate": 1.0,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "dpi": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.75,
+          "tax": 0.7083333333333334,
+          "total": 1.0,
+          "line_items": 0.08333333333333333
+        },
+        "mean_field_exact_match": 0.8177083333333334,
+        "all_fields_correct": 0.0,
+        "cer_mean": 0.025132272635602224,
+        "needs_review_rate": 1.0,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "deskew": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.7916666666666666,
+          "tax": 0.6666666666666666,
+          "total": 1.0,
+          "line_items": 0.041666666666666664
+        },
+        "mean_field_exact_match": 0.8125,
+        "all_fields_correct": 0.0,
+        "cer_mean": 0.02767188606506075,
+        "needs_review_rate": 1.0,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "denoise": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.7916666666666666,
+          "total": 0.9583333333333334,
+          "line_items": 0.20833333333333334
+        },
+        "mean_field_exact_match": 0.8645833333333334,
+        "all_fields_correct": 0.125,
+        "cer_mean": 0.017385251490509544,
+        "needs_review_rate": 0.7916666666666666,
+        "silent_wrong_rate": 0.08333333333333333,
+        "wrong_docs_flagged": 0.9047619047619048
+      },
+      "threshold": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 0.9583333333333334,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.8333333333333334,
+          "total": 0.875,
+          "line_items": 0.3333333333333333
+        },
+        "mean_field_exact_match": 0.8697916666666666,
+        "all_fields_correct": 0.20833333333333334,
+        "cer_mean": 0.020265078519889197,
+        "needs_review_rate": 0.5416666666666666,
+        "silent_wrong_rate": 0.25,
+        "wrong_docs_flagged": 0.6842105263157895
+      },
+      "dpi+deskew": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.75,
+          "tax": 0.7083333333333334,
+          "total": 1.0,
+          "line_items": 0.08333333333333333
+        },
+        "mean_field_exact_match": 0.8177083333333334,
+        "all_fields_correct": 0.0,
+        "cer_mean": 0.025132272635602224,
+        "needs_review_rate": 1.0,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "all": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 0.9583333333333334,
+          "currency": 1.0,
+          "subtotal": 1.0,
+          "tax": 0.875,
+          "total": 1.0,
+          "line_items": 0.8333333333333334
+        },
+        "mean_field_exact_match": 0.9583333333333334,
+        "all_fields_correct": 0.6666666666666666,
+        "cer_mean": 0.0017564536072883976,
+        "needs_review_rate": 0.25,
+        "silent_wrong_rate": 0.125,
+        "wrong_docs_flagged": 0.625
+      }
+    },
+    "low_res": {
+      "raw": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 0.9583333333333334,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.8333333333333334,
+          "tax": 0.875,
+          "total": 0.9166666666666666,
+          "line_items": 0.2916666666666667
+        },
+        "mean_field_exact_match": 0.859375,
+        "all_fields_correct": 0.16666666666666666,
+        "cer_mean": 0.0050609134351835856,
+        "needs_review_rate": 0.875,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "gray": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 0.9583333333333334,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.8333333333333334,
+          "tax": 0.875,
+          "total": 0.9166666666666666,
+          "line_items": 0.2916666666666667
+        },
+        "mean_field_exact_match": 0.859375,
+        "all_fields_correct": 0.16666666666666666,
+        "cer_mean": 0.0050609134351835856,
+        "needs_review_rate": 0.875,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "dpi": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.9583333333333334,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.8333333333333334,
+          "total": 1.0,
+          "line_items": 0.5833333333333334
+        },
+        "mean_field_exact_match": 0.9166666666666667,
+        "all_fields_correct": 0.5,
+        "cer_mean": 0.0032747981235891153,
+        "needs_review_rate": 0.4166666666666667,
+        "silent_wrong_rate": 0.08333333333333333,
+        "wrong_docs_flagged": 0.8333333333333334
+      },
+      "deskew": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 0.9583333333333334,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.8333333333333334,
+          "tax": 0.875,
+          "total": 0.9166666666666666,
+          "line_items": 0.2916666666666667
+        },
+        "mean_field_exact_match": 0.859375,
+        "all_fields_correct": 0.16666666666666666,
+        "cer_mean": 0.0050609134351835856,
+        "needs_review_rate": 0.875,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "denoise": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 0.9583333333333334,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.7916666666666666,
+          "tax": 0.875,
+          "total": 0.9166666666666666,
+          "line_items": 0.2916666666666667
+        },
+        "mean_field_exact_match": 0.8541666666666666,
+        "all_fields_correct": 0.16666666666666666,
+        "cer_mean": 0.0050344543443520875,
+        "needs_review_rate": 0.875,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "threshold": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.9166666666666666,
+          "invoice_date": 0.875,
+          "vendor": 0.875,
+          "currency": 1.0,
+          "subtotal": 0.8333333333333334,
+          "tax": 0.875,
+          "total": 0.9166666666666666,
+          "line_items": 0.08333333333333333
+        },
+        "mean_field_exact_match": 0.796875,
+        "all_fields_correct": 0.0,
+        "cer_mean": 0.012683879810956982,
+        "needs_review_rate": 0.9583333333333334,
+        "silent_wrong_rate": 0.041666666666666664,
+        "wrong_docs_flagged": 0.9583333333333334
+      },
+      "dpi+deskew": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 0.9583333333333334,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.8333333333333334,
+          "total": 1.0,
+          "line_items": 0.5833333333333334
+        },
+        "mean_field_exact_match": 0.9166666666666667,
+        "all_fields_correct": 0.5,
+        "cer_mean": 0.0032747981235891153,
+        "needs_review_rate": 0.4166666666666667,
+        "silent_wrong_rate": 0.08333333333333333,
+        "wrong_docs_flagged": 0.8333333333333334
+      },
+      "all": {
+        "n_docs": 24,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 0.9583333333333334,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9583333333333334,
+          "tax": 0.7916666666666666,
+          "total": 1.0,
+          "line_items": 0.875
+        },
+        "mean_field_exact_match": 0.9479166666666666,
+        "all_fields_correct": 0.625,
+        "cer_mean": 0.0015779673474085514,
+        "needs_review_rate": 0.2916666666666667,
+        "silent_wrong_rate": 0.08333333333333333,
+        "wrong_docs_flagged": 0.7777777777777778
+      }
+    }
+  },
+  "by_layout": {
+    "classic": {
+      "raw": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 0.9666666666666667,
+          "currency": 1.0,
+          "subtotal": 0.9666666666666667,
+          "tax": 0.9666666666666667,
+          "total": 1.0,
+          "line_items": 0.5333333333333333
+        },
+        "mean_field_exact_match": 0.9291666666666667,
+        "all_fields_correct": 0.5333333333333333,
+        "cer_mean": 0.009811108959720509,
+        "needs_review_rate": 0.5333333333333333,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "gray": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 0.9666666666666667,
+          "currency": 1.0,
+          "subtotal": 0.9666666666666667,
+          "tax": 0.9666666666666667,
+          "total": 1.0,
+          "line_items": 0.5333333333333333
+        },
+        "mean_field_exact_match": 0.9291666666666667,
+        "all_fields_correct": 0.5333333333333333,
+        "cer_mean": 0.009811108959720509,
+        "needs_review_rate": 0.5333333333333333,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "dpi": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.8333333333333334,
+          "invoice_date": 0.8333333333333334,
+          "vendor": 0.7333333333333333,
+          "currency": 0.8333333333333334,
+          "subtotal": 0.8,
+          "tax": 0.8333333333333334,
+          "total": 0.8,
+          "line_items": 0.43333333333333335
+        },
+        "mean_field_exact_match": 0.7625000000000001,
+        "all_fields_correct": 0.4,
+        "cer_mean": 0.14157125803105922,
+        "needs_review_rate": 0.5333333333333333,
+        "silent_wrong_rate": 0.06666666666666667,
+        "wrong_docs_flagged": 0.8888888888888888
+      },
+      "deskew": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 0.9666666666666667,
+          "currency": 1.0,
+          "subtotal": 0.9666666666666667,
+          "tax": 0.9666666666666667,
+          "total": 1.0,
+          "line_items": 0.5333333333333333
+        },
+        "mean_field_exact_match": 0.9291666666666667,
+        "all_fields_correct": 0.5333333333333333,
+        "cer_mean": 0.00963884367117615,
+        "needs_review_rate": 0.5,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "denoise": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 0.9666666666666667,
+          "currency": 1.0,
+          "subtotal": 0.9666666666666667,
+          "tax": 1.0,
+          "total": 1.0,
+          "line_items": 0.5333333333333333
+        },
+        "mean_field_exact_match": 0.9333333333333333,
+        "all_fields_correct": 0.5333333333333333,
+        "cer_mean": 0.009128324159664334,
+        "needs_review_rate": 0.5333333333333333,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "threshold": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.7333333333333333,
+          "invoice_date": 0.7,
+          "vendor": 0.7333333333333333,
+          "currency": 0.9666666666666667,
+          "subtotal": 0.8,
+          "tax": 0.8666666666666667,
+          "total": 0.7666666666666667,
+          "line_items": 0.36666666666666664
+        },
+        "mean_field_exact_match": 0.7416666666666667,
+        "all_fields_correct": 0.26666666666666666,
+        "cer_mean": 3.291474665182827,
+        "needs_review_rate": 0.6,
+        "silent_wrong_rate": 0.13333333333333333,
+        "wrong_docs_flagged": 0.8181818181818182
+      },
+      "dpi+deskew": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.8333333333333334,
+          "invoice_date": 0.8333333333333334,
+          "vendor": 0.8,
+          "currency": 0.8333333333333334,
+          "subtotal": 0.8,
+          "tax": 0.8333333333333334,
+          "total": 0.8,
+          "line_items": 0.43333333333333335
+        },
+        "mean_field_exact_match": 0.7708333333333334,
+        "all_fields_correct": 0.43333333333333335,
+        "cer_mean": 0.1412806264092819,
+        "needs_review_rate": 0.5,
+        "silent_wrong_rate": 0.06666666666666667,
+        "wrong_docs_flagged": 0.8823529411764706
+      },
+      "all": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.9,
+          "invoice_date": 0.9333333333333333,
+          "vendor": 0.8,
+          "currency": 0.8666666666666667,
+          "subtotal": 0.8,
+          "tax": 0.8666666666666667,
+          "total": 0.8,
+          "line_items": 0.6333333333333333
+        },
+        "mean_field_exact_match": 0.8250000000000001,
+        "all_fields_correct": 0.6333333333333333,
+        "cer_mean": 0.14829543770432654,
+        "needs_review_rate": 0.3,
+        "silent_wrong_rate": 0.1,
+        "wrong_docs_flagged": 0.7272727272727273
+      }
+    },
+    "receipt": {
+      "raw": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.9333333333333333,
+          "invoice_date": 0.8666666666666667,
+          "vendor": 0.8666666666666667,
+          "currency": 1.0,
+          "subtotal": 0.9,
+          "tax": 0.9,
+          "total": 1.0,
+          "line_items": 0.3
+        },
+        "mean_field_exact_match": 0.8458333333333333,
+        "all_fields_correct": 0.13333333333333333,
+        "cer_mean": 0.014978908971478352,
+        "needs_review_rate": 0.7,
+        "silent_wrong_rate": 0.16666666666666666,
+        "wrong_docs_flagged": 0.8076923076923077
+      },
+      "gray": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.9333333333333333,
+          "invoice_date": 0.8666666666666667,
+          "vendor": 0.8666666666666667,
+          "currency": 1.0,
+          "subtotal": 0.9,
+          "tax": 0.9,
+          "total": 1.0,
+          "line_items": 0.3
+        },
+        "mean_field_exact_match": 0.8458333333333333,
+        "all_fields_correct": 0.13333333333333333,
+        "cer_mean": 0.014978908971478352,
+        "needs_review_rate": 0.7,
+        "silent_wrong_rate": 0.16666666666666666,
+        "wrong_docs_flagged": 0.8076923076923077
+      },
+      "dpi": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.8,
+          "invoice_date": 0.7,
+          "vendor": 0.7333333333333333,
+          "currency": 0.9,
+          "subtotal": 0.8,
+          "tax": 0.7333333333333333,
+          "total": 0.8,
+          "line_items": 0.5
+        },
+        "mean_field_exact_match": 0.7458333333333333,
+        "all_fields_correct": 0.3333333333333333,
+        "cer_mean": 0.11690793693063978,
+        "needs_review_rate": 0.5333333333333333,
+        "silent_wrong_rate": 0.13333333333333333,
+        "wrong_docs_flagged": 0.8
+      },
+      "deskew": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.9666666666666667,
+          "invoice_date": 0.9666666666666667,
+          "vendor": 0.9666666666666667,
+          "currency": 1.0,
+          "subtotal": 0.9,
+          "tax": 0.9,
+          "total": 1.0,
+          "line_items": 0.26666666666666666
+        },
+        "mean_field_exact_match": 0.8708333333333333,
+        "all_fields_correct": 0.26666666666666666,
+        "cer_mean": 0.012803294437976311,
+        "needs_review_rate": 0.6,
+        "silent_wrong_rate": 0.13333333333333333,
+        "wrong_docs_flagged": 0.8181818181818182
+      },
+      "denoise": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.9666666666666667,
+          "invoice_date": 0.8666666666666667,
+          "vendor": 0.8666666666666667,
+          "currency": 1.0,
+          "subtotal": 1.0,
+          "tax": 0.9666666666666667,
+          "total": 1.0,
+          "line_items": 0.36666666666666664
+        },
+        "mean_field_exact_match": 0.8791666666666667,
+        "all_fields_correct": 0.2,
+        "cer_mean": 0.01106857007060863,
+        "needs_review_rate": 0.5666666666666667,
+        "silent_wrong_rate": 0.23333333333333334,
+        "wrong_docs_flagged": 0.7083333333333334
+      },
+      "threshold": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.7666666666666667,
+          "invoice_date": 0.8,
+          "vendor": 0.5666666666666667,
+          "currency": 0.8666666666666667,
+          "subtotal": 0.6666666666666666,
+          "tax": 0.7333333333333333,
+          "total": 0.7333333333333333,
+          "line_items": 0.36666666666666664
+        },
+        "mean_field_exact_match": 0.6875,
+        "all_fields_correct": 0.16666666666666666,
+        "cer_mean": 0.2231722886133358,
+        "needs_review_rate": 0.6666666666666666,
+        "silent_wrong_rate": 0.16666666666666666,
+        "wrong_docs_flagged": 0.8
+      },
+      "dpi+deskew": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.8,
+          "invoice_date": 0.8,
+          "vendor": 0.8,
+          "currency": 0.9,
+          "subtotal": 0.8333333333333334,
+          "tax": 0.7333333333333333,
+          "total": 0.8,
+          "line_items": 0.43333333333333335
+        },
+        "mean_field_exact_match": 0.7625000000000001,
+        "all_fields_correct": 0.4,
+        "cer_mean": 0.11581797693889,
+        "needs_review_rate": 0.4,
+        "silent_wrong_rate": 0.2,
+        "wrong_docs_flagged": 0.6666666666666666
+      },
+      "all": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.8,
+          "invoice_date": 0.8,
+          "vendor": 0.8,
+          "currency": 0.8333333333333334,
+          "subtotal": 0.8,
+          "tax": 0.7666666666666667,
+          "total": 0.8,
+          "line_items": 0.5333333333333333
+        },
+        "mean_field_exact_match": 0.7666666666666667,
+        "all_fields_correct": 0.5,
+        "cer_mean": 0.13871741600878992,
+        "needs_review_rate": 0.3,
+        "silent_wrong_rate": 0.2,
+        "wrong_docs_flagged": 0.6
+      }
+    },
+    "modern": {
+      "raw": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 0.9666666666666667,
+          "subtotal": 0.8666666666666667,
+          "tax": 0.9666666666666667,
+          "total": 0.9666666666666667,
+          "line_items": 0.4666666666666667
+        },
+        "mean_field_exact_match": 0.9041666666666667,
+        "all_fields_correct": 0.36666666666666664,
+        "cer_mean": 0.014796401565144274,
+        "needs_review_rate": 0.6666666666666666,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "gray": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 0.9666666666666667,
+          "subtotal": 0.8666666666666667,
+          "tax": 0.9666666666666667,
+          "total": 0.9666666666666667,
+          "line_items": 0.4666666666666667
+        },
+        "mean_field_exact_match": 0.9041666666666667,
+        "all_fields_correct": 0.36666666666666664,
+        "cer_mean": 0.014796401565144274,
+        "needs_review_rate": 0.6666666666666666,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "dpi": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.7666666666666667,
+          "invoice_date": 0.8666666666666667,
+          "vendor": 0.8,
+          "currency": 0.8333333333333334,
+          "subtotal": 0.7666666666666667,
+          "tax": 0.7666666666666667,
+          "total": 0.8,
+          "line_items": 0.5333333333333333
+        },
+        "mean_field_exact_match": 0.7666666666666667,
+        "all_fields_correct": 0.5,
+        "cer_mean": 0.16542839918174587,
+        "needs_review_rate": 0.5,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "deskew": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.8666666666666667,
+          "tax": 0.9666666666666667,
+          "total": 0.9666666666666667,
+          "line_items": 0.4666666666666667
+        },
+        "mean_field_exact_match": 0.9083333333333333,
+        "all_fields_correct": 0.4,
+        "cer_mean": 0.0145997447313193,
+        "needs_review_rate": 0.6,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "denoise": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 0.9666666666666667,
+          "currency": 0.9666666666666667,
+          "subtotal": 0.8333333333333334,
+          "tax": 0.9666666666666667,
+          "total": 0.9666666666666667,
+          "line_items": 0.5
+        },
+        "mean_field_exact_match": 0.9,
+        "all_fields_correct": 0.4,
+        "cer_mean": 0.014554412586163485,
+        "needs_review_rate": 0.6333333333333333,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "threshold": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.7666666666666667,
+          "invoice_date": 0.8333333333333334,
+          "vendor": 0.7666666666666667,
+          "currency": 0.8666666666666667,
+          "subtotal": 0.7,
+          "tax": 0.8,
+          "total": 0.7666666666666667,
+          "line_items": 0.3333333333333333
+        },
+        "mean_field_exact_match": 0.7291666666666667,
+        "all_fields_correct": 0.26666666666666666,
+        "cer_mean": 2.671215386944765,
+        "needs_review_rate": 0.6333333333333333,
+        "silent_wrong_rate": 0.1,
+        "wrong_docs_flagged": 0.8636363636363636
+      },
+      "dpi+deskew": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.7666666666666667,
+          "invoice_date": 0.8666666666666667,
+          "vendor": 0.8,
+          "currency": 0.8666666666666667,
+          "subtotal": 0.7666666666666667,
+          "tax": 0.7666666666666667,
+          "total": 0.8,
+          "line_items": 0.5333333333333333
+        },
+        "mean_field_exact_match": 0.7708333333333334,
+        "all_fields_correct": 0.5333333333333333,
+        "cer_mean": 0.1651139567177678,
+        "needs_review_rate": 0.4666666666666667,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "all": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.8,
+          "invoice_date": 0.8,
+          "vendor": 0.8,
+          "currency": 0.9,
+          "subtotal": 0.8,
+          "tax": 0.8,
+          "total": 0.8,
+          "line_items": 0.8
+        },
+        "mean_field_exact_match": 0.8125,
+        "all_fields_correct": 0.7666666666666667,
+        "cer_mean": 0.1972984021152619,
+        "needs_review_rate": 0.23333333333333334,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      }
+    },
+    "german": {
+      "raw": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 0.9666666666666667,
+          "currency": 1.0,
+          "subtotal": 0.8666666666666667,
+          "tax": 0.5666666666666667,
+          "total": 0.9333333333333333,
+          "line_items": 0.5
+        },
+        "mean_field_exact_match": 0.8541666666666666,
+        "all_fields_correct": 0.2,
+        "cer_mean": 0.015999720412355967,
+        "needs_review_rate": 0.8,
+        "silent_wrong_rate": 0.06666666666666667,
+        "wrong_docs_flagged": 0.9166666666666666
+      },
+      "gray": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 0.9666666666666667,
+          "currency": 1.0,
+          "subtotal": 0.8666666666666667,
+          "tax": 0.5666666666666667,
+          "total": 0.9333333333333333,
+          "line_items": 0.5
+        },
+        "mean_field_exact_match": 0.8541666666666666,
+        "all_fields_correct": 0.2,
+        "cer_mean": 0.015999720412355967,
+        "needs_review_rate": 0.8,
+        "silent_wrong_rate": 0.06666666666666667,
+        "wrong_docs_flagged": 0.9166666666666666
+      },
+      "dpi": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.7666666666666667,
+          "invoice_date": 0.7666666666666667,
+          "vendor": 0.8,
+          "currency": 0.9333333333333333,
+          "subtotal": 0.5,
+          "tax": 0.4,
+          "total": 0.8,
+          "line_items": 0.4666666666666667
+        },
+        "mean_field_exact_match": 0.6791666666666667,
+        "all_fields_correct": 0.13333333333333333,
+        "cer_mean": 0.13782225661485442,
+        "needs_review_rate": 0.9,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "deskew": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9,
+          "tax": 0.5333333333333333,
+          "total": 0.9666666666666667,
+          "line_items": 0.5333333333333333
+        },
+        "mean_field_exact_match": 0.8666666666666667,
+        "all_fields_correct": 0.26666666666666666,
+        "cer_mean": 0.015068383614904876,
+        "needs_review_rate": 0.8,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "denoise": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "vendor": 1.0,
+          "currency": 1.0,
+          "subtotal": 0.9,
+          "tax": 0.5666666666666667,
+          "total": 0.9,
+          "line_items": 0.5333333333333333
+        },
+        "mean_field_exact_match": 0.8625,
+        "all_fields_correct": 0.16666666666666666,
+        "cer_mean": 0.01583209246940716,
+        "needs_review_rate": 0.8,
+        "silent_wrong_rate": 0.06666666666666667,
+        "wrong_docs_flagged": 0.92
+      },
+      "threshold": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.8,
+          "invoice_date": 0.8,
+          "vendor": 0.7666666666666667,
+          "currency": 0.8666666666666667,
+          "subtotal": 0.6333333333333333,
+          "tax": 0.3,
+          "total": 0.6,
+          "line_items": 0.5
+        },
+        "mean_field_exact_match": 0.6583333333333333,
+        "all_fields_correct": 0.0,
+        "cer_mean": 2.4021179836276136,
+        "needs_review_rate": 0.9666666666666667,
+        "silent_wrong_rate": 0.03333333333333333,
+        "wrong_docs_flagged": 0.9666666666666667
+      },
+      "dpi+deskew": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.8,
+          "invoice_date": 0.8,
+          "vendor": 0.8,
+          "currency": 0.9333333333333333,
+          "subtotal": 0.5,
+          "tax": 0.36666666666666664,
+          "total": 0.8,
+          "line_items": 0.5333333333333333
+        },
+        "mean_field_exact_match": 0.6916666666666667,
+        "all_fields_correct": 0.16666666666666666,
+        "cer_mean": 0.13673101957559536,
+        "needs_review_rate": 0.9,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      },
+      "all": {
+        "n_docs": 30,
+        "field_exact_match": {
+          "invoice_number": 0.8333333333333334,
+          "invoice_date": 0.9333333333333333,
+          "vendor": 0.7666666666666667,
+          "currency": 0.9666666666666667,
+          "subtotal": 0.7333333333333333,
+          "tax": 0.26666666666666666,
+          "total": 0.8333333333333334,
+          "line_items": 0.7666666666666667
+        },
+        "mean_field_exact_match": 0.7625000000000001,
+        "all_fields_correct": 0.2,
+        "cer_mean": 0.15823726356244128,
+        "needs_review_rate": 0.8333333333333334,
+        "silent_wrong_rate": 0.0,
+        "wrong_docs_flagged": 1.0
+      }
+    }
+  },
+  "paired_vs_raw": {
+    "raw": {
+      "docs_better": 0,
+      "docs_worse": 0,
+      "docs_same": 120
+    },
+    "gray": {
+      "docs_better": 0,
+      "docs_worse": 0,
+      "docs_same": 120
+    },
+    "dpi": {
+      "docs_better": 23,
+      "docs_worse": 41,
+      "docs_same": 56
+    },
+    "deskew": {
+      "docs_better": 8,
+      "docs_worse": 1,
+      "docs_same": 111
+    },
+    "denoise": {
+      "docs_better": 13,
+      "docs_worse": 5,
+      "docs_same": 102
+    },
+    "threshold": {
+      "docs_better": 15,
+      "docs_worse": 62,
+      "docs_same": 43
+    },
+    "dpi+deskew": {
+      "docs_better": 24,
+      "docs_worse": 37,
+      "docs_same": 59
+    },
+    "all": {
+      "docs_better": 44,
+      "docs_worse": 38,
+      "docs_same": 38
+    }
+  }
+}

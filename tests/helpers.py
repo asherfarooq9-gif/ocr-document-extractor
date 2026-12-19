@@ -12,3 +12,15 @@ def page_from_lines(lines: list[str], conf: float = 0.95) -> OcrPage:
         ]
         out.append(OcrLine(text=text, confidence=conf, box=Box(x=0, y=30 * i, w=500, h=20), words=words))
     return OcrPage(width=600, height=30 * len(lines) + 30, lines=out)
+
+
+class StubEngine:
+    """OCR engine returning a canned page, so tests need neither tesseract nor images."""
+
+    name = "stub"
+
+    def __init__(self, page: OcrPage | None = None) -> None:
+        self.page = page or page_from_lines([])
+
+    def recognize(self, image: object) -> OcrPage:
+        return self.page

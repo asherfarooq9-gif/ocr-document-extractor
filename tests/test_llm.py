@@ -4,7 +4,7 @@ from decimal import Decimal as D
 
 import pytest
 
-from helpers import page_from_lines
+from helpers import StubEngine, page_from_lines
 from ocr_extractor.config import Settings
 from ocr_extractor.llm import (
     FakeLlmExtractor,
@@ -18,18 +18,7 @@ from ocr_extractor.llm import (
 )
 from ocr_extractor.pipeline import Pipeline
 from ocr_extractor.preprocess import PreprocessConfig
-from ocr_extractor.schema import ExtractionResult, OcrPage
-
-
-class StubEngine:
-    name = "stub"
-
-    def __init__(self, page: OcrPage) -> None:
-        self.page = page
-
-    def recognize(self, image: object) -> OcrPage:
-        return self.page
-
+from ocr_extractor.schema import ExtractionResult
 
 LINES = ["Acme Widgets", "Invoice No: 77", "Description Amount", "Gizmo 10.00", "Subtotal 10.00", "Tax 1.00"]
 
@@ -131,3 +120,71 @@ def test_create_llm_fails_loudly_on_bad_config() -> None:
     assert create_llm(Settings(_env_file=None, llm_provider="fake")).name == "fake"  # type: ignore[call-arg, union-attr]
     with pytest.raises(ValueError, match="OCR_LLM_MODEL"):
         create_llm(Settings(_env_file=None, llm_provider="anthropic"))  # type: ignore[call-arg]
+
+
+# The tests below exercise OUR adapter code against hand-written fake SDK modules. They do not
+# prove the real Anthropic/OpenAI SDK behaves this way: that path is untested in this sandbox.
+
+
+def _fake_sdk(
+    monkeypatch: pytest.MonkeyPatch, module: str, reply: str, *, fail: bool = False
+) -> dict[str, object]:
+    import sys
+    import types
+
+    seen: dict[str, object] = {}
+
+    def create(**kwargs: object) -> object:
+        seen.update(kwargs)
+        if fail:
+            raise RuntimeError("network down")
+        if module == "anthropic":
+            block = types.SimpleNamespace(type="text", text=reply)
+            return types.SimpleNamespace(content=[block])
+        msg = types.SimpleNamespace(content=reply)
+        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=msg)])
+
+    if module == "anthropic":
+        client = types.SimpleNamespace(messages=types.SimpleNamespace(create=create))
+        mod = types.SimpleNamespace(Anthropic=lambda: client)
+    else:
+        client = types.SimpleNamespace(
+            chat=types.SimpleNamespace(completions=types.SimpleNamespace(create=create))
+        )
+        mod = types.SimpleNamespace(OpenAI=lambda: client)
+    monkeypatch.setitem(sys.modules, module, mod)
+    return seen
+
+
+def test_anthropic_adapter_with_fake_sdk(monkeypatch: pytest.MonkeyPatch) -> None:
+    from ocr_extractor.llm import AnthropicExtractor
+
+    seen = _fake_sdk(monkeypatch, "anthropic", '{"total": "5.00"}')
+    out = AnthropicExtractor("some-model").extract("Total 5.00", ["total"])
+    assert out == {"total": "5.00"} and seen["model"] == "some-model"
+    assert "untrusted" in str(seen["system"])
+
+
+def test_openai_adapter_with_fake_sdk(monkeypatch: pytest.MonkeyPatch) -> None:
+    from ocr_extractor.llm import OpenAIExtractor
+
+    seen = _fake_sdk(monkeypatch, "openai", '{"total": "5.00"}')
+    assert OpenAIExtractor("m").extract("Total 5.00", ["total"]) == {"total": "5.00"}
+    assert seen["response_format"] == {"type": "json_object"}
+
+
+def test_provider_failure_becomes_llm_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    from ocr_extractor.llm import AnthropicExtractor, OpenAIExtractor
+
+    _fake_sdk(monkeypatch, "anthropic", "", fail=True)
+    with pytest.raises(LlmError):
+        AnthropicExtractor("m").extract("x", ["total"])
+    _fake_sdk(monkeypatch, "openai", "", fail=True)
+    with pytest.raises(LlmError):
+        OpenAIExtractor("m").extract("x", ["total"])
+
+
+def test_create_llm_builds_real_providers_with_fake_sdk(monkeypatch: pytest.MonkeyPatch) -> None:
+    _fake_sdk(monkeypatch, "openai", "{}")
+    llm = create_llm(Settings(_env_file=None, llm_provider="openai", llm_model="m"))
+    assert llm is not None and llm.name == "openai"
