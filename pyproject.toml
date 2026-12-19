@@ -1,0 +1,47 @@
+[project]
+name = "ocr-document-extractor"
+version = "0.1.0"
+description = "OCR + rule-based structured extraction for invoices/receipts, with arithmetic validation (evaluated on synthetic data only)"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "fastapi", "pydantic", "pydantic-settings", "pillow",
+  "opencv-python-headless", "numpy", "pytesseract", "python-multipart",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic"]
+openai = ["openai"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["ocr: needs the tesseract binary"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "C4"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["cv2.*", "pytesseract.*", "easyocr.*", "paddleocr.*", "anthropic.*", "openai.*"]
+ignore_missing_imports = true
