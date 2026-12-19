@@ -23,6 +23,7 @@ an ablation of preprocessing, **not** as an estimate of production accuracy.
 * **Silently wrong** = share of documents where some field is wrong *and* `needs_review` is false.
   This is the dangerous failure; lower is better.
 * "better / worse / same vs raw" is a per-document paired count of correct fields.
+* The evaluation was run twice (before and after the code-review fixes); results were identical.
 * Reproduce: `python -m ocr_extractor.evaluate --seeds 6 --out docs/results` (about 6 minutes on 4 cores).
   Raw per-document rows: `docs/results/eval_rows.json`, summary: `docs/results/eval_summary.json`.
 * Configs: `raw` = nothing (colour image straight to Tesseract); `gray` = grayscale only; `dpi` = rescale

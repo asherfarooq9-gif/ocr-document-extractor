@@ -4,7 +4,7 @@ OCR + rule-based structured extraction for invoices and receipts, with arithmeti
 **flags** inconsistencies and a human-review flag. Portfolio project; **evaluated on synthetic invoices only**.
 
 > ## Status (read this first)
-> **Run and verified here (Linux sandbox, Python 3.13, Tesseract 5.3.4):** 126 pytest tests pass (91% line coverage
+> **Run and verified here (Linux sandbox, Python 3.13, Tesseract 5.3.4):** 135 pytest tests pass (92% line coverage
 > of `src/`), `ruff check`/`ruff format`/`mypy --strict` clean, `bandit -r src` clean, `pip-audit` on
 > `requirements.txt` found nothing, the FastAPI app was started with uvicorn and `/health` + `/extract` were called.
 > The evaluation in [docs/EVALUATION.md](docs/EVALUATION.md) (960 OCR runs on 120 synthetic docs x 8 preprocessing configs) was run.
@@ -79,7 +79,7 @@ Errors: 400 empty, 413 too large / bomb / too many pages, 415 unsupported type, 
 ## Tests and quality
 
 ```bash
-.venv/bin/pytest -q --cov=ocr_extractor      # 126 passed, 91% coverage (measured)
+.venv/bin/pytest -q --cov=ocr_extractor      # 135 passed, 92% coverage (measured)
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
 .venv/bin/mypy src
 .venv/bin/bandit -q -r src
