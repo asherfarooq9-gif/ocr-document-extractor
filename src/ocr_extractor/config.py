@@ -16,7 +16,8 @@ class Settings(BaseSettings):
     max_upload_bytes: int = Field(10 * 1024 * 1024, ge=1024)
     max_pixels: int = Field(25_000_000, ge=10_000)
     max_dimension: int = Field(10_000, ge=100)
-    max_pdf_pages: int = Field(1, ge=1, le=20)
+    max_pages: int = Field(1, ge=1, le=20)
+    max_concurrency: int = Field(2, ge=1, le=64)
     engine: Literal["tesseract"] = "tesseract"
     locale: Literal["en_US", "en_GB", "de_DE", "fr_FR"] = "en_US"
     amount_tolerance: float = Field(0.02, ge=0)
