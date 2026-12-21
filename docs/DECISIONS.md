@@ -1,6 +1,6 @@
 # Design decisions and trade-offs
 
-Plain-language reasons, so you can explain each one in an interview.
+Plain-language reasons for each design choice.
 
 1. **Rules first, LLM only for gaps.** Invoices from one template are regular; rules are fast,
    free, deterministic and explainable ("the total is the right-most amount on the line labelled
